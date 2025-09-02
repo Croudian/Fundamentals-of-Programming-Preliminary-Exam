@@ -1,0 +1,235 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+body{
+    line-height: 1.5;
+    font-family: 'Poppins', sans-serif;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.container{
+    max-width: 1900px;
+    margin: auto;
+}
+.row{
+    display: flex;
+    flex-wrap: wrap;
+}
+ul{
+    list-style: none;
+}
+.footer{
+    margin-top: 1%; 
+    background-color: #1d3557;
+    padding: 70px 0;
+    border-radius: 15px ; 
+    
+}
+
+.footer-col{
+    width: 25%;
+    padding: 0 15px;
+}
+
+.footer-col h4{
+    font-size: 18px;
+    color: #ffffff;
+    text-transform: capitalize;
+    margin-bottom: 30px;
+    font-weight: 500;
+    position: relative;
+}
+
+.footer-col h4::before{
+    content:'';
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    background-color: #b48e9b;
+    height: 2px;
+    box-sizing: border-box;
+    width: 50px;
+}
+.footer-col ul li:not(:last-child) {
+    margin-bottom: 10px;
+    color: #fcffff;
+
+}
+.footer-col:last-child {
+    margin-left: 25%; /* This pushes the last column to the right */
+}
+
+
+.footer-col ul li a{
+    font-size: 16px;
+    text-transform: capitalize;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 300;
+    color: #f8f8f8;
+    display: block;
+}
+
+.footer-col .social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    width: 40px;
+    background-color: rgba(255, 255, 255, 0.2);
+    margin: 0 10px 10px 0;
+    border-radius: 50%;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 20px; 
+    
+}
+
+
+
+.footer-col li{
+    color: aliceblue;
+}
+
+
+@media(max-width: 767px){
+    .footer-col {
+        width: 50%;
+        margin-bottom: 30px;
+    }
+}
+
+@media(max-width: 767px){
+    .footer-col{
+        width: 100%;
+    }
+}
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1d3557, #457b9d);
+    color: #fff;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header */
+.header1 {
+    background: #1d3557;
+    padding: 20px;
+    border-bottom: 3px solid #f1faee;
+    text-align: center;
+}
+
+.header1 h1 {
+    color: #f1faee;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 20px;
+    text-align: center;
+}
+
+.main-content h1 {
+    margin-bottom: 20px;
+    font-size: 2rem;
+    color: #f1faee;
+}
+
+/* Calculator Container */
+.calc-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Calculator Box */
+.calc-box {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    width: 300px;
+    text-align: left;
+    color: #1d3557;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.calc-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+}
+
+.calc-box h2 {
+    margin-bottom: 15px;
+    color: #457b9d;
+    font-size: 1.4rem;
+}
+
+/* Input Fields */
+.calc-box label {
+    font-weight: bold;
+    display: block;
+    margin: 8px 0 5px;
+    font-size: 0.95rem;
+}
+
+.calc-box input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border 0.2s;
+}
+
+.calc-box input:focus {
+    border: 1px solid #457b9d;
+}
+
+/* Buttons */
+.calc-box button {
+    width: 100%;
+    padding: 10px;
+    background: #457b9d;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.calc-box button:hover {
+    background: #1d3557;
+}
+
+/* Results */
+.calc-box p {
+    margin-top: 10px;
+    padding: 8px;
+    background: rgba(69, 123, 157, 0.1);
+    border-left: 4px solid #457b9d;
+    border-radius: 6px;
+}
+

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Grade Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='mainpage.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<header class="header1">
+    <center>
+        <h1>UPHSD STUDENT GRADE CALCULATOR</h1>
+    </center>
+</header>
+<br>
+<body>
+    <div class="main-content">
+    <center><h1>Student Grade Calculator</h1></center>
+
+    <div class="calc-container">
+        <!-- Prelim -->
+        <div class="calc-box">
+            <h2>Prelim</h2>
+            <form method="POST">
+                <input type="hidden" name="form_type" value="prelim">
+
+                <label>Absences:</label>
+                <input type="number" name="absences" required><br>
+
+                <label>Prelim Exam:</label>
+                <input type="number" name="exam" step="any" required><br>
+
+                <label>Quizzes:</label>
+                <input type="number" name="quizzes" step="any" required><br>
+
+                <label>Requirements:</label>
+                <input type="number" name="requirements" step="any" required><br>
+
+                <label>Recitation:</label>
+                <input type="number" name="recitation" step="any" required><br>
+
+                <button type="submit">Calculate</button>
+            </form>
+
+            {% if result and result.type == "Prelim" %}
+                <p><strong>Prelim Grade:</strong> {{ result.grade }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Midterm -->
+        <!-- Midterm -->
+<div class="calc-box">
+    <h2>Midterm</h2>
+    <form method="POST">
+        <input type="hidden" name="form_type" value="midterm">
+
+        <label>Absences:</label>
+        <input type="number" name="absences" required><br>
+
+        <label>Midterm Exam:</label>
+        <input type="number" name="exam" step="any" required><br>
+
+        <label>Quizzes:</label>
+        <input type="number" name="quizzes" step="any" required><br>
+
+        <label>Requirements:</label>
+        <input type="number" name="requirements" step="any" required><br>
+
+        <label>Recitation:</label>
+        <input type="number" name="recitation" step="any" required><br>
+
+        <button type="submit">Calculate</button>
+    </form>
+
+    {% if result and result.type == "Midterm" %}
+        <p><strong>Midterm Grade:</strong> {{ result.grade }}</p>
+    {% endif %}
+</div>
+
+<div class="calc-box">
+    <h2>Finals</h2>
+    <form method="POST">
+        <input type="hidden" name="form_type" value="finals">
+
+        <label>Absences:</label>
+        <input type="number" name="absences" required><br>
+
+        <label>Final Exam:</label>
+        <input type="number" name="exam" step="any" required><br>
+
+        <label>Quizzes:</label>
+        <input type="number" name="quizzes" step="any" required><br>
+
+        <label>Requirements:</label>
+        <input type="number" name="requirements" step="any" required><br>
+
+        <label>Recitation:</label>
+        <input type="number" name="recitation" step="any" required><br>
+
+        <button type="submit">Calculate</button>
+    </form>
+
+    {% if result and result.type == "Finals" %}
+    <p><strong>Finals Grade:</strong> {{ result.grade }}</p>
+    <p><strong>Overall Grade:</strong> {{ result.overall }}</p>
+    <p>Status: {{ result.status }}</p>
+
+    {% if result.requirements %}
+        <p>To pass with 75%, you need a Midterm grade of {{ result.requirements.pass[0] }} 
+           and a Final grade of {{ result.requirements.pass[1] }}.</p>
+        <p>To achieve 90%, you need a Midterm grade of {{ result.requirements.dean[0] }} 
+           and a Final grade of {{ result.requirements.dean[1] }}.</p>
+    {% endif %}
+{% endif %}
+</div>
+</body>
+</div> 
+</div> 
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="footer-col">
+                    <h4>Student Info</h4>
+                    <ul>
+                        <li>Kavin Karl C. Molos</li>
+                        <li>BSIT GD - 1ST YEAR</li>
+                        <li>University of Perpetual Help <br>System Dalta</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>About</h4>
+                    <ul>
+                        <li>Preliminary Exam</li>
+                        <li>Fundamentals of Programming</li>
+                        <li>27/8/2025</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Link</h4>
+                    <div class="social-links">
+                        <ul>
+                            <a href="https://github.com/Croudian/Programming-1">
+                                <i class="fab fa-github" style="font-size:30px; color:black;"></i>
+                            </a>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
