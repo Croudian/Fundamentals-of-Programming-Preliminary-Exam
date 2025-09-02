@@ -20,10 +20,9 @@ def calculate_term_grade(exam, attendance, class_standing):
 def required_midterm_and_finals(prelim, target):
     """
     Given prelim grade and target overall,
-    find minimum midterm & finals grade needed.
+    find minimum midterm & finals grade needed (assuming equal performance).
+    Formula: Overall = 0.2*Prelim + 0.3*Midterm + 0.5*Final
     """
-    # Overall = 0.2*Prelim + 0.3*Midterm + 0.5*Finals
-    # Simplify by assuming Midterm = Finals (balanced requirement)
     remaining = target - (0.2 * prelim)
     needed_each = remaining / 0.8  # distribute across midterm (30%) and finals (50%)
     return round(needed_each, 2), round(needed_each, 2)
@@ -35,6 +34,7 @@ def required_midterm_and_finals(prelim, target):
 @app.route("/", methods=["GET", "POST"])
 def index():
     result = None
+
     if request.method == "POST":
         form_type = request.form.get("form_type")
 
@@ -45,6 +45,7 @@ def index():
             requirements = float(request.form.get("requirements", 0))
             recitation = float(request.form.get("recitation", 0))
 
+            # Input validation
             if not (0 <= exam <= 100 and 0 <= quizzes <= 100 and 
                     0 <= requirements <= 100 and 0 <= recitation <= 100 and absences >= 0):
                 result = {"error": "Invalid input! Please enter values in the correct range."}
@@ -57,41 +58,67 @@ def index():
                     class_standing = calculate_class_standing(quizzes, requirements, recitation)
                     term_grade = calculate_term_grade(exam, attendance, class_standing)
 
+                    # ---------------- PRELIM ----------------
                     if form_type == "prelim":
                         session["prelim"] = round(term_grade, 2)
+
+                        pass_mid, pass_final = required_midterm_and_finals(session["prelim"], 75)
+                        dean_mid, dean_final = required_midterm_and_finals(session["prelim"], 90)
+
                         result = {
                             "type": "Prelim",
-                            "grade": session["prelim"]
-                        }
-
-                    elif form_type == "midterm":
-                        session["midterm"] = round(term_grade, 2)
-                        result = {
-                            "type": "Midterm",
-                            "grade": session["midterm"]
-                        }
-
-                    elif form_type == "finals":
-                        session["finals"] = round(term_grade, 2)
-
-                        prelim = session.get("prelim", 0)
-                        midterm = session.get("midterm", 0)
-                        finals = session["finals"]
-
-                        overall = round((0.2 * prelim) + (0.3 * midterm) + (0.5 * finals), 2)
-
-                        # Required grades for passing & dean’s list
-                        pass_mid, pass_final = required_midterm_and_finals(prelim, 75)
-                        dean_mid, dean_final = required_midterm_and_finals(prelim, 90)
-
-                        result = {
-                            "type": "Finals",
-                            "grade": finals,
-                            "overall": overall,
-                            "status": "PASSED" if overall >= 75 else "FAILED",
+                            "grade": session["prelim"],
                             "requirements": {
                                 "pass": (pass_mid, pass_final),
                                 "dean": (dean_mid, dean_final)
+                            }
+                        }
+
+                    # ---------------- MIDTERM ----------------
+                    elif form_type == "midterm":
+                        session["midterm"] = round(term_grade, 2)
+
+                        prelim = session.get("prelim", 0)
+                        midterm = session["midterm"]
+
+                        # Solve for Final only
+                        needed_final_pass = round((75 - (0.2 * prelim + 0.3 * midterm)) / 0.5, 2)
+                        needed_final_dean = round((90 - (0.2 * prelim + 0.3 * midterm)) / 0.5, 2)
+
+                        result = {
+                            "type": "Midterm",
+                            "grade": session["midterm"],
+                            "requirements": {
+                                "pass": (needed_final_pass,),
+                                "dean": (needed_final_dean,)
+                            }
+                        }
+
+                    # ---------------- FINALS ----------------
+                    elif form_type == "finals":
+                        session["final"] = round(term_grade, 2)
+
+                        prelim = session.get("prelim", 0)
+                        midterm = session.get("midterm", 0)
+                        final = session["final"]
+
+                        overall = round((0.2 * prelim) + (0.3 * midterm) + (0.5 * final), 2)
+
+                        # Requirement checks
+                        needed_mid_pass = (75 - (0.2 * prelim) - (0.5 * final)) / 0.3
+                        needed_final_pass = (75 - (0.2 * prelim) - (0.3 * midterm)) / 0.5
+
+                        needed_mid_dean = (90 - (0.2 * prelim) - (0.5 * final)) / 0.3
+                        needed_final_dean = (90 - (0.2 * prelim) - (0.3 * midterm)) / 0.5
+
+                        result = {
+                            "type": "Finals",
+                            "grade": session["final"],
+                            "overall": overall,
+                            "status": "PASSED" if overall >= 75 else "FAILED",
+                            "requirements": {
+                                "pass": (round(needed_mid_pass, 2), round(needed_final_pass, 2)),
+                                "dean": (round(needed_mid_dean, 2), round(needed_final_dean, 2))
                             }
                         }
 

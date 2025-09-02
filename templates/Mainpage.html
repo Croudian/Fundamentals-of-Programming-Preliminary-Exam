@@ -43,78 +43,96 @@
 
             {% if result and result.type == "Prelim" %}
                 <p><strong>Prelim Grade:</strong> {{ result.grade }}</p>
+
+                {% if result.requirements %}
+                    <p>To pass with 75%, you need a Midterm grade of {{ result.requirements.pass[0] }} 
+                       and a Final grade of {{ result.requirements.pass[1] }}.</p>
+                    <p>To achieve 90%, you need a Midterm grade of {{ result.requirements.dean[0] }} 
+                       and a Final grade of {{ result.requirements.dean[1] }}.</p>
+                {% endif %}
             {% endif %}
         </div>
 
         <!-- Midterm -->
-        <!-- Midterm -->
-<div class="calc-box">
-    <h2>Midterm</h2>
-    <form method="POST">
-        <input type="hidden" name="form_type" value="midterm">
+        <div class="calc-box">
+            <h2>Midterm</h2>
+            <form method="POST">
+                <input type="hidden" name="form_type" value="midterm">
 
-        <label>Absences:</label>
-        <input type="number" name="absences" required><br>
+                <label>Absences:</label>
+                <input type="number" name="absences" required><br>
 
-        <label>Midterm Exam:</label>
-        <input type="number" name="exam" step="any" required><br>
+                <label>Midterm Exam:</label>
+                <input type="number" name="exam" step="any" required><br>
 
-        <label>Quizzes:</label>
-        <input type="number" name="quizzes" step="any" required><br>
+                <label>Quizzes:</label>
+                <input type="number" name="quizzes" step="any" required><br>
 
-        <label>Requirements:</label>
-        <input type="number" name="requirements" step="any" required><br>
+                <label>Requirements:</label>
+                <input type="number" name="requirements" step="any" required><br>
 
-        <label>Recitation:</label>
-        <input type="number" name="recitation" step="any" required><br>
+                <label>Recitation:</label>
+                <input type="number" name="recitation" step="any" required><br>
 
-        <button type="submit">Calculate</button>
-    </form>
+                <button type="submit">Calculate</button>
+            </form>
 
-    {% if result and result.type == "Midterm" %}
-        <p><strong>Midterm Grade:</strong> {{ result.grade }}</p>
-    {% endif %}
-</div>
+            {% if result and result.type == "Midterm" %}
+                <p><strong>Midterm Grade:</strong> {{ result.grade }}</p>
 
-<div class="calc-box">
-    <h2>Finals</h2>
-    <form method="POST">
-        <input type="hidden" name="form_type" value="finals">
+                {% if result.requirements %}
+                    <p>To pass with 75%, you need a Final grade of {{ result.requirements.pass[0] }}.</p>
+                    <p>To achieve 90%, you need a Final grade of {{ result.requirements.dean[0] }}.</p>
+                {% endif %}
+            {% endif %}
+        </div>
 
-        <label>Absences:</label>
-        <input type="number" name="absences" required><br>
+        <!-- Finals -->
+        <div class="calc-box">
+            <h2>Finals</h2>
+            <form method="POST">
+                <input type="hidden" name="form_type" value="finals">
 
-        <label>Final Exam:</label>
-        <input type="number" name="exam" step="any" required><br>
+                <label>Absences:</label>
+                <input type="number" name="absences" required><br>
 
-        <label>Quizzes:</label>
-        <input type="number" name="quizzes" step="any" required><br>
+                <label>Final Exam:</label>
+                <input type="number" name="exam" step="any" required><br>
 
-        <label>Requirements:</label>
-        <input type="number" name="requirements" step="any" required><br>
+                <label>Quizzes:</label>
+                <input type="number" name="quizzes" step="any" required><br>
 
-        <label>Recitation:</label>
-        <input type="number" name="recitation" step="any" required><br>
+                <label>Requirements:</label>
+                <input type="number" name="requirements" step="any" required><br>
 
-        <button type="submit">Calculate</button>
-    </form>
+                <label>Recitation:</label>
+                <input type="number" name="recitation" step="any" required><br>
 
-    {% if result and result.type == "Finals" %}
-    <p><strong>Finals Grade:</strong> {{ result.grade }}</p>
-    <p><strong>Overall Grade:</strong> {{ result.overall }}</p>
-    <p>Status: {{ result.status }}</p>
+                <button type="submit">Calculate</button>
+            </form>
 
-    {% if result.requirements %}
-        <p>To pass with 75%, you need a Midterm grade of {{ result.requirements.pass[0] }} 
-           and a Final grade of {{ result.requirements.pass[1] }}.</p>
-        <p>To achieve 90%, you need a Midterm grade of {{ result.requirements.dean[0] }} 
-           and a Final grade of {{ result.requirements.dean[1] }}.</p>
-    {% endif %}
-{% endif %}
-</div>
-</body>
-</div> 
-</div> 
+            {% if result and result.type == "Finals" %}
+                <p><strong>Finals Grade:</strong> {{ result.grade }}</p>
+                <p><strong>Overall Grade:</strong> {{ result.overall }}</p>
+                <p>Status: {{ result.status }}</p>
+
+                {% if result.requirements %}
+                    <p>To pass with 75%, you need a Midterm grade of {{ result.requirements.pass[0] }} 
+                       and a Final grade of {{ result.requirements.pass[1] }}.</p>
+                    <p>To achieve 90%, you need a Midterm grade of {{ result.requirements.dean[0] }} 
+                       and a Final grade of {{ result.requirements.dean[1] }}.</p>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div> 
+
+    <div style="text-align:center; margin-top:20px;">
+        <form method="GET" action="/">
+            <button class="refresh" type="submit">Reset</button>
+        </form>
+    </div>
+
+    </div> 
 
     <footer class="footer">
         <div class="container">
